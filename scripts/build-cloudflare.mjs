@@ -44,16 +44,20 @@ for (const key of ["APP_MODE", "DEMO_MODE", "VITE_APP_MODE", "VITE_DEMO_MODE"]) 
   if (process.env[key] === undefined && fileEnv[key] !== undefined) appModeEnv[key] = fileEnv[key];
 }
 
+const nitroPreset =
+  process.env.NITRO_PRESET || (process.env.VERCEL ? "vercel" : "cloudflare-module");
+
 const build = spawnSync(process.execPath, ["node_modules/vite/bin/vite.js", "build"], {
   // Respect an already-set NITRO_PRESET (e.g. the Dockerfile's `node-server`,
   // set via `ENV` before `RUN npm run build`) instead of always clobbering it
   // — this script previously forced "cloudflare-module" unconditionally,
   // which silently made every Docker/production build emit a Cloudflare
   // Worker bundle that `node .output/server/index.mjs` can't actually run.
+  // On Vercel, use Nitro's Build Output API instead of the Cloudflare preset.
   env: {
     ...process.env,
     ...appModeEnv,
-    NITRO_PRESET: process.env.NITRO_PRESET || "cloudflare-module",
+    NITRO_PRESET: nitroPreset,
   },
   stdio: "inherit",
 });
