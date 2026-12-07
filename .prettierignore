@@ -1,0 +1,15 @@
+node_modules
+mobile/node_modules
+qr-worker/node_modules
+dist
+.output
+.vinxi
+.wrangler
+coverage
+mobile
+qr-worker
+docs
+pnpm-lock.yaml
+package-lock.json
+bun.lock
+routeTree.gen.ts
