@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const envFile = process.argv[2] || ".env";
 const entries = Object.fromEntries(
@@ -15,9 +15,20 @@ const key =
     ? entries.SUPABASE_PUBLISHABLE_KEY
     : entries.VITE_SUPABASE_PUBLISHABLE_KEY || entries.SUPABASE_PUBLISHABLE_KEY;
 if (!url || !key) throw new Error("Missing Supabase URL or publishable key in .env");
-const configuredProject = readFileSync("supabase/config.toml", "utf8").match(
-  /^project_id\s*=\s*"([^"]+)"/m,
-)?.[1];
+const jsonConfigPath = "supabase/config.jsonc";
+const tomlConfigPath = "supabase/config.toml";
+const configPath = existsSync(jsonConfigPath)
+  ? jsonConfigPath
+  : existsSync(tomlConfigPath)
+    ? tomlConfigPath
+    : null;
+if (!configPath) throw new Error("Missing Supabase config");
+
+const config = readFileSync(configPath, "utf8");
+const configuredProject =
+  configPath === jsonConfigPath
+    ? config.match(/"project_id"\s*:\s*"([^"]+)"/)?.[1]
+    : config.match(/^project_id\s*=\s*"([^"]+)"/m)?.[1];
 
 const tables = {};
 for (const table of ["pm_projects", "pm_tasks", "pm_project_members"]) {

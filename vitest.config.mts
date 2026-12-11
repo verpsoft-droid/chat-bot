@@ -11,7 +11,7 @@ export default defineConfig({
   plugins: [react(), tsconfigPaths({ projects: ["./tsconfig.json"] })],
   // Explicit alias: tsconfig-paths can bail out when a nested tsconfig
   // (mobile/) fails to parse, which breaks every "@/..." import in tests.
-  resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
+  resolve: { alias: { "@": path.resolve(import.meta.dirname, "./src") } },
   test: {
     globals: true,
     environment: "jsdom",
