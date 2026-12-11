@@ -102,6 +102,11 @@ export const PLATFORM_FEATURE_DEFAULTS: Record<string, boolean> = {
   helpdesk: true,
   live_chat: true,
   chatbots: true,
+  plan_billing: true,
+  billing_portal: true,
+  extensions: true,
+  developer: true,
+  billing_documents: true,
   beta_features: false,
 };
 

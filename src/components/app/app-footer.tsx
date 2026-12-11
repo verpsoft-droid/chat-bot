@@ -6,6 +6,8 @@ import { usePlatformBranding } from "@/hooks/use-platform-branding";
 import { APP_VERSION_LABEL } from "@/lib/app-version";
 import { docsUrl } from "@/lib/docs/links";
 import { SHOW_RESOURCE_LINKS } from "@/lib/docs/visibility";
+import { usePlatformRuntime } from "@/hooks/use-platform-runtime";
+import { isFeatureEnabled } from "@/lib/admin/platform-features";
 
 const footerLinkClass =
   "rounded-control px-1 -mx-1 text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background text-xs";
@@ -14,6 +16,9 @@ export function AppFooter() {
   const year = new Date().getFullYear();
   const brand = useTenantBrand();
   const platform = usePlatformBranding();
+  const { config: runtime } = usePlatformRuntime();
+  const showDeveloperResourceLinks =
+    SHOW_RESOURCE_LINKS && isFeatureEnabled(runtime.features, "developer");
   return (
     <HeaderSlot
       as="footer"
@@ -50,7 +55,7 @@ export function AppFooter() {
           <Link to="/settings" className={footerLinkClass}>
             Pengaturan
           </Link>
-          {SHOW_RESOURCE_LINKS && (
+          {showDeveloperResourceLinks && (
             <a
               href={docsUrl()}
               target="_blank"
@@ -61,7 +66,7 @@ export function AppFooter() {
               Dokumentasi
             </a>
           )}
-          {SHOW_RESOURCE_LINKS && (
+          {showDeveloperResourceLinks && (
             <a
               href={docsUrl("changelog")}
               target="_blank"
@@ -83,7 +88,7 @@ export function AppFooter() {
               Status sistem
             </a>
           )}
-          {SHOW_RESOURCE_LINKS && (
+          {showDeveloperResourceLinks && (
             <a
               href={docsUrl("support")}
               target="_blank"

@@ -9,6 +9,7 @@
  * Client-safe: no server imports.
  */
 import { PLATFORM_FEATURE_DEFAULTS } from "@/lib/admin/platform-runtime.functions";
+import { DOCS_BASE_URL } from "@/lib/docs/links";
 
 /** Route prefixes governed by each feature flag. */
 export const FEATURE_ROUTE_PREFIXES: Record<string, string[]> = {
@@ -35,6 +36,11 @@ export const FEATURE_ROUTE_PREFIXES: Record<string, string[]> = {
   helpdesk: ["/helpdesk", "/satisfaction"],
   live_chat: ["/livechat"],
   chatbots: ["/chatbots", "/wa-chatbot"],
+  plan_billing: ["/billing"],
+  billing_portal: ["/portal"],
+  extensions: ["/marketplace/plugins", "/integrations", "/settings/plugin-management"],
+  developer: ["/developer", DOCS_BASE_URL],
+  billing_documents: ["/billing-documents"],
 };
 
 /** Flags that only affect in-page behaviour (no dedicated routes). */

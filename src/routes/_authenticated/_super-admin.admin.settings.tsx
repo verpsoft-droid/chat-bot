@@ -2369,6 +2369,36 @@ const DEFAULT_FLAGS: Array<{ k: string; label: string; description: string; defa
       defaultOn: true,
     },
     {
+      k: "plan_billing",
+      label: "Plan & Billing",
+      description: "Workspace plan, subscription, and billing settings.",
+      defaultOn: true,
+    },
+    {
+      k: "billing_portal",
+      label: "Billing Portal",
+      description: "Customer-facing billing portal.",
+      defaultOn: true,
+    },
+    {
+      k: "extensions",
+      label: "Extensions",
+      description: "Plugin marketplace, integrations, and plugin management.",
+      defaultOn: true,
+    },
+    {
+      k: "developer",
+      label: "Developer",
+      description: "Developer Center, vendor tools, webhooks, OAuth apps, and documentation.",
+      defaultOn: true,
+    },
+    {
+      k: "billing_documents",
+      label: "Billing Documents",
+      description: "Invoices, receipts, and billing document templates.",
+      defaultOn: true,
+    },
+    {
       k: "beta_features",
       label: "Beta features",
       description: "Show experimental features to opt-in workspaces.",
